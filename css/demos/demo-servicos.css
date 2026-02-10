@@ -1,0 +1,312 @@
+@import "_shared-demo-styles.css";
+
+/* Extracted from pages/demo-servicos.html. */
+
+@import "_shared-demo-styles.css";
+body {
+  font-family: "Inter", sans-serif;
+  background: white;
+}
+
+.agency-header {
+  background: white;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* CTA styles consolidated into `css/components/_cta.css`. */
+  align-items: center;
+  gap: 8px;
+}
+
+.agency-nav {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.agency-nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.agency-nav a:hover {
+  color: var(--blue-electric);
+}
+
+/* CTA styles consolidated into `css/components/_cta.css`. Use
+   `section.cta-section` and `.btn-cta-*` classes provided there. */
+
+.btn-agency-secondary {
+  background: white;
+  color: var(--blue-electric);
+  border: 2px solid var(--blue-electric);
+}
+.btn-agency-secondary:hover {
+  background: var(--blue-electric);
+  color: white;
+}
+
+.agency-hero {
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric) 0%,
+    var(--orange-vibrant) 100%
+  );
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.agency-hero h1 {
+  font-size: 52px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+.agency-hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+/* CTA wrapper now consolidated to `.cta-buttons` in components/_buttons.css */
+
+.services-section {
+  padding: 80px 20px;
+  background: #f8f8f8;
+}
+
+/* Section title styling moved to css/layouts/_sections.css for consistency. */
+
+.section-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 50px;
+  font-size: 18px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+  border-top: 4px solid var(--blue-electric);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(142, 68, 173, 0.15);
+}
+
+.service-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+.service-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #333;
+}
+.service-desc {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.service-features {
+  text-align: left;
+  font-size: 14px;
+  color: #666;
+}
+
+.service-features li {
+  margin-bottom: 8px;
+}
+.service-features i {
+  color: var(--blue-electric);
+  margin-right: 8px;
+}
+
+.portfolio-section {
+  padding: 80px 20px;
+  background: white;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  height: 280px;
+  cursor: pointer;
+  group: "portfolio";
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  transition: all 0.3s;
+}
+
+.portfolio-item:hover .portfolio-image {
+  transform: scale(1.1);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 20px;
+  color: white;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  transform: translateY(0);
+}
+
+.portfolio-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.portfolio-category {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.testimonials-section {
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric) 0%,
+    var(--orange-vibrant) 100%
+  );
+  color: white;
+  padding: 80px 20px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 12px;
+  border-left: 4px solid white;
+}
+
+.testimonial-quote {
+  font-size: 16px;
+}
+.testimonial-author {
+  text-align: center;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.testimonial-role {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.testimonial-rating {
+  color: #ffd700;
+  margin-top: 10px;
+}
+
+.team-section {
+  padding: 80px 20px;
+  background: #f8f8f8;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.team-member {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.team-member:hover {
+  transform: translateY(-10px);
+}
+
+.member-image {
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+
+.member-info {
+  padding: 20px;
+}
+.member-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+.member-role {
+  color: var(--blue-electric);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.member-bio {
+  font-size: 14px;
+  color: #666;
+}
+
+/* CTA visuals are centralized in `css/components/_cta.css`. */
+
+.agency-footer {
+  background: #1a1a1a;
+  color: #999;
+  padding: 40px 20px;
+}
+/* Footer layout and column rules consolidated to css/components/_footer.css */

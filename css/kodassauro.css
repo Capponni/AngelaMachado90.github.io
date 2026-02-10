@@ -1,0 +1,449 @@
+/* ==========================================================================
+   KODASSAURO.CSS - Chatbot Local (sem IA)
+   Mantem paleta KoddaHub via css/variables.css
+   ========================================================================== */
+
+.kodassauro {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  /* Ensure chat floats above most page elements on desktop */
+  z-index: 99999 !important;
+}
+
+.kodassauro-toggle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  box-shadow: var(--shadow-xl);
+  transition:
+    transform var(--duration-200) var(--ease-out),
+    box-shadow var(--duration-200) var(--ease-out);
+  position: relative;
+}
+
+.kodassauro-avatar img,
+.kodassauro-toggle img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Ensure the chat icon image fills the toggle when explicit class is used */
+.kodassauro-toggle img.kodassauro-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Attention / bark animation */
+.kodassauro-toggle.kodassauro-bark {
+  animation: kods-bark 900ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes kods-bark {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.18);
+  }
+  60% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Small callout shown near the toggle when assistant attention triggers */
+.kodassauro-callout {
+  position: absolute;
+  right: 0;
+  bottom: 94px; /* sits above the toggle */
+  transform-origin: 100% 100%;
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-2xl);
+  font-weight: var(--fw-semibold);
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-modal) + 1);
+  white-space: nowrap;
+  transform: translateY(6px) scale(0.96);
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 260ms var(--ease-out);
+}
+
+.kodassauro-callout.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 480px) {
+  .kodassauro-callout {
+    right: 6px;
+    bottom: 80px;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+.kodassauro-toggle:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-2xl);
+}
+
+.kodassauro-toggle:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.kodassauro-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--error-500);
+  color: #fff;
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--white-pure);
+}
+
+.kodassauro-badge[hidden] {
+  display: none !important;
+}
+
+.kodassauro-panel {
+  /* Use fixed positioning so the panel is not affected by ancestor transforms
+     or positioning. Keep offsets aligned with the toggle's fixed position. */
+  position: fixed;
+  right: 22px;
+  bottom: 110px;
+  width: min(420px, calc(100vw - 44px));
+  max-height: min(640px, calc(100vh - 120px));
+  background: var(--white-pure);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--duration-300) var(--ease-out),
+    opacity var(--duration-300) var(--ease-out);
+  z-index: 99999;
+}
+
+.kodassauro-panel[hidden] {
+  display: none !important;
+}
+
+.kodassauro-panel.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.kodassauro-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  color: #fff;
+}
+
+.kodassauro-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.kodassauro-svg {
+  width: 40px;
+  height: 40px;
+}
+
+.kodassauro-svg .kds-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kds-blink 5s infinite;
+}
+
+.kodassauro-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.kodassauro-subtitle {
+  margin: 2px 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.kodassauro-headings {
+  flex: 1;
+  min-width: 0;
+}
+
+.kodassauro-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kodassauro-reset {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: var(--fw-semibold);
+  border-radius: 999px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background var(--duration-200) var(--ease-out);
+}
+
+.kodassauro-reset:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.kodassauro-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--duration-200) var(--ease-out);
+}
+
+.kodassauro-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.kodassauro-messages {
+  padding: 14px;
+  overflow: auto;
+  background: linear-gradient(
+    180deg,
+    rgba(33, 150, 243, 0.05),
+    transparent 60%
+  );
+}
+
+.kds-msg {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 12px 0;
+}
+
+.kds-msg.is-user {
+  justify-content: flex-end;
+}
+
+.kds-bubble {
+  max-width: 78%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-xs);
+  background: var(--white-pure);
+  color: var(--black-deep);
+}
+
+.kds-msg.is-bot .kds-bubble {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.kds-msg.is-user .kds-bubble {
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  color: #fff;
+  border-color: transparent;
+}
+
+.kds-time {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.kodassauro-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px 0 14px;
+  background: var(--white-pure);
+}
+
+.kodassauro-chip {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--white-neutral);
+  color: var(--black-deep);
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition:
+    transform var(--duration-200) var(--ease-out),
+    border-color var(--duration-200) var(--ease-out);
+}
+
+.kodassauro-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 124, 0, 0.45);
+}
+
+.kodassauro-composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  background: var(--white-pure);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.kodassauro-input {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    box-shadow var(--duration-200) var(--ease-out),
+    border-color var(--duration-200) var(--ease-out);
+}
+
+.kodassauro-input:focus {
+  border-color: rgba(245, 124, 0, 0.65);
+  box-shadow: 0 0 0 4px rgba(245, 124, 0, 0.15);
+}
+
+.kodassauro-send {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--orange-vibrant)
+  );
+  transition:
+    transform var(--duration-200) var(--ease-out),
+    box-shadow var(--duration-200) var(--ease-out);
+}
+
+.kodassauro-send:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.kodassauro-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Hide chat only on narrow viewports when navigation overlays the screen */
+@media (max-width: 900px) {
+  body.nav-open .kodassauro-toggle,
+  body.nav-open .kodassauro-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .kodassauro {
+    right: 18px;
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kodassauro {
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .kodassauro-toggle {
+    width: 62px;
+    height: 62px;
+  }
+
+  .kodassauro-panel {
+    width: calc(100vw - 36px);
+    max-height: calc(100vh - 120px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kodassauro-toggle,
+  .kodassauro-panel,
+  .kodassauro-send,
+  .kodassauro-chip,
+  .kodassauro-svg .kds-eye {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,6 +1,15 @@
 /* COMPONENTS.CSS - KoddaHub Component System */
 /* Version: 3.0.0 | Optimized and Documented */
 
+/* Import local component fragments */
+@import "components/_footer.css";
+@import "components/_buttons.css";
+@import "components/_navbar.css";
+@import "components/_navbar.css";
+@import "components/_typography.css";
+@import "components/_layout-helpers.css";
+@import "components/_cta.css";
+
 /* ============================================================================
    BUTTONS - Interactive action elements
    ============================================================================ */
@@ -883,3 +892,6 @@
   border-top: 2px solid var(--gray-light);
   color: var(--black-deep);
 }
+
+/* Import consolidated components */
+@import "components/_footer.css";
